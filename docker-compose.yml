@@ -67,6 +67,50 @@ services:
       - 8124:8123
       - 9001:9000
 
+  clickhouse-02-01:
+    <<: *clickhouse-base
+    container_name: clickhouse-02-01
+    hostname: clickhouse-02-01
+    environment:
+      CH_SHARD: 02
+      CH_REPLICA: 01
+    ports:
+      - 8125:8123
+      - 9002:9000
+
+  clickhouse-02-02:
+    <<: *clickhouse-base
+    container_name: clickhouse-02-02
+    hostname: clickhouse-02-02
+    environment:
+      CH_SHARD: 02
+      CH_REPLICA: 02
+    ports:
+      - 8126:8123
+      - 9003:9000
+
+  clickhouse-bi-01:
+    <<: *clickhouse-base
+    container_name: clickhouse-bi-01
+    hostname: clickhouse-bi-01
+    environment:
+      CH_SHARD: 01
+      CH_REPLICA: 03
+    ports:
+      - 8127:8123
+      - 9004:9000
+
+  clickhouse-bi-02:
+    <<: *clickhouse-base
+    container_name: clickhouse-bi-02
+    hostname: clickhouse-bi-02
+    environment:
+      CH_SHARD: 02
+      CH_REPLICA: 03
+    ports:
+      - 8128:8123
+      - 9005:9000
+
 networks:
   clickhouse-network:
     name: clickhouse-network
