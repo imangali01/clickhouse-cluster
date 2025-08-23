@@ -1,0 +1,10 @@
+<clickhouse>
+    <s3>
+        <minio>
+            <endpoint>http://minio:19002</endpoint>
+            <access_key_id>minioadmin</access_key_id>
+            <secret_access_key>minioadmin</secret_access_key>
+            <region>us-east-1</region>
+        </minio>
+    </s3>
+</clickhouse>

@@ -171,3 +171,41 @@ SELECT * FROM dm_person;
 -- Проверка витрины BI (кластер cluster_bi)
 SELECT * FROM bi_dm_person;
 ```
+
+
+
+## ClickHouse + S3
+
+Нужно создать bucket `clickhouse` в [minio](http://localhost:19001/)
+```sql
+-- выгрузка в parquet
+INSERT INTO FUNCTION s3('http://minio:19002/clickhouse/person_2.parquet', 'Parquet')
+SELECT * FROM default.person;
+```
+
+
+```sql
+-- чтение из parquet
+SELECT count(id), countDistinct(id)
+FROM s3('http://minio:19002/clickhouse/person_*.parquet', 'Parquet');
+```
+
+```sql
+-- чтение из parquet через кластер clickhouse
+SELECT count(id), countDistinct(id)
+FROM s3Cluster('cluster_raw', 'http://minio:19002/clickhouse/person_*.parquet', 'Parquet');
+```
+
+
+```sql
+CREATE TABLE s3_person_local
+(
+    id UInt64,
+    name String,
+    age UInt8,
+    last_dt DateTime
+)
+ENGINE = S3('http://minio:19002/clickhouse/person.parquet', 'Parquet');
+
+select * from s3_person_local
+```
